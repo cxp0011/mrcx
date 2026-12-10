@@ -5,7 +5,10 @@
   "scripts": {
     "install:clean": "pnpm install --config.dangerouslyAllowAllBuilds=true",
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate --schema=prisma/schema.prod.prisma && prisma db push --schema=prisma/schema.prod.prisma --accept-data-loss && next build",
+    "build:local": "next build",
+    "db:prod:push": "prisma db push --schema=prisma/schema.prod.prisma",
+    "db:prod:seed": "tsx prisma/seed.ts",
     "start": "next start",
     "lint": "next lint",
     "db:push": "prisma db push",

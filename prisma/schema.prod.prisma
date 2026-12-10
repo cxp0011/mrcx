@@ -1,0 +1,71 @@
+// 生产环境 schema（Vercel / 云 Postgres）
+// 本地开发继续使用 prisma/schema.prisma（SQLite）
+// 业务逻辑与查询代码完全一致，Prisma 对两者 API 透明
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// 一本书 = 一个比赛池
+model Book {
+  id         String   @id @default(cuid())
+  title      String
+  authorName String   @map("author_name")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  reviews Review[]
+  matches Match[]
+
+  @@map("book")
+}
+
+/// 池中的一篇书评，作者通过它积累 Elo
+model Review {
+  id         String   @id @default(cuid())
+  bookId     String   @map("book_id")
+  authorName String   @map("author_name")
+  content    String
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  book        Book    @relation(fields: [bookId], references: [id])
+  wonMatches  Match[] @relation("WinnerReview")
+  lostMatches Match[] @relation("LoserReview")
+
+  @@index([bookId])
+  @@map("review")
+}
+
+/// 一次两两对决的投票记录
+model Match {
+  id             String   @id @default(cuid())
+  bookId         String   @map("book_id")
+  winnerReviewId String   @map("winner_review_id")
+  loserReviewId  String   @map("loser_review_id")
+  voterId        String   @map("voter_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  book         Book   @relation(fields: [bookId], references: [id])
+  winnerReview Review @relation("WinnerReview", fields: [winnerReviewId], references: [id])
+  loserReview  Review @relation("LoserReview", fields: [loserReviewId], references: [id])
+
+  @@index([bookId, voterId])
+  @@index([voterId])
+  @@map("match")
+}
+
+/// 作者声誉（Elo 分数）
+model Rating {
+  id           Int      @id @default(autoincrement())
+  authorName   String   @unique @map("author_name")
+  score        Float    @default(1200)
+  matchesCount Int      @default(0) @map("matches_count")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("rating")
+}

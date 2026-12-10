@@ -7,6 +7,23 @@
 
 ---
 
+## 0. 现成交付物（已备好，提交时直接复制）
+
+| 项目 | 内容 / 地址 |
+|---|---|
+| 应用英文名 | `BookReview Arena` |
+| App ID | `6b197e37bb84de217dfea95a`（测试网 / 已验证部署） |
+| 应用 URL | `https://mrcx-beta.vercel.app` |
+| 域名所有权验证 | ✅ 已通过（validation-key.txt 128 位，线上返回正确） |
+| 隐私政策 URL | `https://mrcx-beta.vercel.app/privacy.html` ✅ 已上线 |
+| 预览图（4 张） | `submission-assets/01-books.png`、`02-vote.png`、`03-review.png`、`04-author.png` |
+| Demo 视频分镜 | `docs/demo-video-storyboard.md`（8 镜头，约 2:50） |
+| 英文描述（可直接用） | `BookReview Arena ranks book reviews by letting readers compare two reviews of the same book head-to-head. Each vote updates an Elo rating, so the most trusted reviewers rise to the top. New accounts start with a 0.2 vote weight that grows to 1.0 after 30 valid comparisons, and each account can vote up to five times per book.` |
+
+> 说明：主网（Mainnet）生产应用在 Console 中已创建但**未部署**——Hackathon 提交只需测试网应用 + 提交表单里填 PiNet 子域名即可，主网非提交必需。若后续要正式上架，再回来走主网部署（需换一个与测试网不同的 Vercel 域名）。
+
+---
+
 ## 一、账号与注册（你现在就可以做，与开发并行）
 
 | # | 材料 / 动作 | 说明 | 状态 |
@@ -24,8 +41,8 @@
 |---|---|---|---|
 | 7 | App 英文名 | 建议 `BookReview Arena`（需唯一，先查重） | ☐ |
 | 8 | 创建 App 记录 | 获得 App ID 与 server API key | ☐ |
-| 9 | 验证 App 域名 | PiNet 子域名必须是**已验证域名**的子域 | ☐ |
-| 10 | 部署到公网 HTTPS | Pi Browser / PiNet 必须能访问；本地 localhost 无法演示 | ☐ |
+| 9 | 验证 App 域名 | PiNet 子域名必须是**已验证域名**的子域 | ✅ `mrcx-beta.vercel.app` 已验证通过 |
+| 10 | 部署到公网 HTTPS | Pi Browser / PiNet 必须能访问；本地 localhost 无法演示 | ✅ `https://mrcx-beta.vercel.app` |
 | 11 | 配置 Pi Authentication | scope 至少含 `username`；本项目只接 Auth，不接支付 | ☐ |
 | 12 | 注册 PiNet 子域名 | Application Checklist 里填；格式 `YourName12345.pinet.com`（系统自动加 4–5 位数字） | ☐ |
 | 13 | Sandbox → Mainnet | 开发用 `sandbox:true`，提交前切 `false`；代码里 `PiLogin.tsx` 已写好 | ☐ |
@@ -36,14 +53,14 @@
 
 | # | 材料 | 官方要求 | 状态 |
 |---|---|---|---|
-| 14 | Demo 视频 | ≤ 3 分钟，公开发布（YouTube 等），链接填进提交表单 | ☐ |
-| 15 | 英文名称 | 准确、简洁 | ☐ |
-| 16 | Logo | 符合 [Pi 商标指南](https://minepi.com/pi-trademark-guidelines/)；不能照搬 Pi 标识 | ☐ |
-| 17 | 英文描述 | 准确说明 App 做什么 | ☐ |
-| 18 | 预览图 | 展示 App 界面，建议 3–5 张：书目页 / 投票页 / 作者页 / Pi 登录 | ☐ |
-| 19 | PiNet 集成 | **硬性要求**，必须完成第 10、12 项 | ☐ |
-| 20 | 隐私政策 | 需要一个可访问的 URL，写明数据如何存储（SQLite 存 Elo 与投票记录） | ☐ |
-| 21 | 团队成员列表 | 在提交表单里列出 | ☐ |
+| 14 | Demo 视频 | ≤ 3 分钟，公开发布（YouTube 等），链接填进提交表单 | ☐ ← 待你录制（脚本已备好） |
+| 15 | 英文名称 | 准确、简洁 | ✅ `BookReview Arena` |
+| 16 | Logo | 符合 [Pi 商标指南](https://minepi.com/pi-trademark-guidelines/)；不能照搬 Pi 标识 | ☐ ← 待你提供/生成 |
+| 17 | 英文描述 | 准确说明 App 做什么 | ✅ 见第 0 节，可直接复制 |
+| 18 | 预览图 | 展示 App 界面，建议 3–5 张：书目页 / 投票页 / 作者页 / Pi 登录 | ✅ 4 张已备好（见第 0 节） |
+| 19 | PiNet 集成 | **硬性要求**，提交表单里填 PiNet 子域名（基于已验证域名） | ☐ ← 提交时填 |
+| 20 | 隐私政策 | 需要一个可访问的 URL，写明数据如何存储 | ✅ `https://mrcx-beta.vercel.app/privacy.html` |
+| 21 | 团队成员列表 | 在提交表单里列出 | ☐ ← 待你填 |
 
 ## 四、可选
 

@@ -54,7 +54,7 @@
 
 | # | 材料 | 官方要求 | 状态 |
 |---|---|---|---|
-| 14 | Demo 视频 | ≤ 3 分钟，公开发布（YouTube 等），链接填进提交表单 | ☐ ← 待你录制（脚本已备好） |
+| 14 | Demo 视频 | ✅ 已完成：`submission-assets/demo-video.mp4`（1:54，真实界面录屏+英文配音+字幕+CLI片段） |
 | 15 | 英文名称 | 准确、简洁 | ✅ `BookReview Arena` |
 | 16 | Logo | 符合 [Pi 商标指南](https://minepi.com/pi-trademark-guidelines/)；不能照搬 Pi 标识 | ✅ `submission-assets/logo.png`（已生成，无品牌标识） |
 | 17 | 英文描述 | 准确说明 App 做什么 | ✅ 见第 0 节，可直接复制 |

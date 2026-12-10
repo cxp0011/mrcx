@@ -17,6 +17,7 @@
 | 域名所有权验证 | ✅ 已通过（validation-key.txt 128 位，线上返回正确） |
 | 隐私政策 URL | `https://mrcx-beta.vercel.app/privacy.html` ✅ 已上线 |
 | 预览图（4 张） | `submission-assets/01-books.png`、`02-vote.png`、`03-review.png`、`04-author.png` |
+| Logo | `submission-assets/logo.png`（1024×1024，书本对决 + Elo 柱状图，**无文字、无 Pi 标识**，符合商标指南） |
 | Demo 视频分镜 | `docs/demo-video-storyboard.md`（8 镜头，约 2:50） |
 | 英文描述（可直接用） | `BookReview Arena ranks book reviews by letting readers compare two reviews of the same book head-to-head. Each vote updates an Elo rating, so the most trusted reviewers rise to the top. New accounts start with a 0.2 vote weight that grows to 1.0 after 30 valid comparisons, and each account can vote up to five times per book.` |
 
@@ -55,7 +56,7 @@
 |---|---|---|---|
 | 14 | Demo 视频 | ≤ 3 分钟，公开发布（YouTube 等），链接填进提交表单 | ☐ ← 待你录制（脚本已备好） |
 | 15 | 英文名称 | 准确、简洁 | ✅ `BookReview Arena` |
-| 16 | Logo | 符合 [Pi 商标指南](https://minepi.com/pi-trademark-guidelines/)；不能照搬 Pi 标识 | ☐ ← 待你提供/生成 |
+| 16 | Logo | 符合 [Pi 商标指南](https://minepi.com/pi-trademark-guidelines/)；不能照搬 Pi 标识 | ✅ `submission-assets/logo.png`（已生成，无品牌标识） |
 | 17 | 英文描述 | 准确说明 App 做什么 | ✅ 见第 0 节，可直接复制 |
 | 18 | 预览图 | 展示 App 界面，建议 3–5 张：书目页 / 投票页 / 作者页 / Pi 登录 | ✅ 4 张已备好（见第 0 节） |
 | 19 | PiNet 集成 | **硬性要求**，提交表单里填 PiNet 子域名（基于已验证域名） | ☐ ← 提交时填 |

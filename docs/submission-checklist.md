@@ -20,6 +20,7 @@
 | Logo | `submission-assets/logo.png`（1024×1024，书本对决 + Elo 柱状图，**无文字、无 Pi 标识**，符合商标指南） |
 | Demo 视频分镜 | `docs/demo-video-storyboard.md`（8 镜头，约 2:50） |
 | 英文描述（可直接用） | `BookReview Arena ranks book reviews by letting readers compare two reviews of the same book head-to-head. Each vote updates an Elo rating, so the most trusted reviewers rise to the top. New accounts start with a 0.2 vote weight that grows to 1.0 after 30 valid comparisons, and each account can vote up to five times per book.` |
+| PiNet URL（硬性要求） | `https://bookreviewarena3561.pinet.com`（已创建，实测可访问） |
 
 > 说明：主网（Mainnet）生产应用在 Console 中已创建但**未部署**——Hackathon 提交只需测试网应用 + 提交表单里填 PiNet 子域名即可，主网非提交必需。若后续要正式上架，再回来走主网部署（需换一个与测试网不同的 Vercel 域名）。
 
@@ -59,7 +60,7 @@
 | 16 | Logo | 符合 [Pi 商标指南](https://minepi.com/pi-trademark-guidelines/)；不能照搬 Pi 标识 | ✅ `submission-assets/logo.png`（已生成，无品牌标识） |
 | 17 | 英文描述 | 准确说明 App 做什么 | ✅ 见第 0 节，可直接复制 |
 | 18 | 预览图 | 展示 App 界面，建议 3–5 张：书目页 / 投票页 / 作者页 / Pi 登录 | ✅ 4 张已备好（见第 0 节） |
-| 19 | PiNet 集成 | **硬性要求**，提交表单里填 PiNet 子域名（基于已验证域名） | ☐ ← 提交时填 |
+| 19 | PiNet 集成 | **硬性要求**，PiNet 子域名（基于已验证域名） | ✅ 已创建：`bookreviewarena3561`，URL `https://bookreviewarena3561.pinet.com`（实测 HTTP 200，可访问） |
 | 20 | 隐私政策 | 需要一个可访问的 URL，写明数据如何存储 | ✅ `https://mrcx-beta.vercel.app/privacy.html` |
 | 21 | 团队成员列表 | 在提交表单里列出 | ☐ ← 待你填 |
 

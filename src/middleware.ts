@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 // sharecode 保持干净可通过网关。本中间件检查所有查询参数，只要任一值含
 // validation-key.txt 就返回验证串。
 const VALIDATION_KEY =
-  "3d2f1157850af84a18aecef7b2d04aeb456aa0b6785cac44cf5161bf3ef656842d57a3880c007e9897a2fec4b4f630bbbe53ef819f427dff2fc474090fcb2e8a";
+  "312a95688a83605e012bf6e28defdf125c73ed8da233cd539f5673cf5ee4f6f9b168bbcdda5e4957ff221ef69c065f781d23b3d7c09710a4b859eda13cfb979d";
 
 export function middleware(req: NextRequest) {
   for (const value of req.nextUrl.searchParams.values()) {

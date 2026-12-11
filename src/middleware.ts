@@ -20,6 +20,14 @@ export function middleware(req: NextRequest) {
       });
     }
   }
+
+  // 根路径用标准 307 跳转，而不是交给 page.tsx 的 redirect()：
+  // 后者在构建时被静态化，响应只有 307 没有 Location 头，
+  // 从 Pi Browser 直接打开应用会出现空白页。
+  if (req.nextUrl.pathname === "/") {
+    return NextResponse.redirect(new URL("/books", req.url), 307);
+  }
+
   return NextResponse.next();
 }
 

@@ -27,7 +27,8 @@ const nextConfig = {
     // 仍由本实例直接返回，Pi 域名验证不受影响。
     return {
       beforeFiles: [
-        { source: "/", destination: `${UPSTREAM}/` },
+        // 根路径不代理：交给本实例 page.tsx 的 redirect("/books")，
+        // 返回标准 307 + Location，避免评委从 Pi 点开应用时白屏。
         { source: "/books", destination: `${UPSTREAM}/books` },
         { source: "/vote", destination: `${UPSTREAM}/vote` },
         { source: "/reviews/:path*", destination: `${UPSTREAM}/reviews/:path*` },
